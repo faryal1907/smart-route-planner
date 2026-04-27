@@ -6,7 +6,6 @@ bin/
 obj/
 
 # CMake generated files
-CMakeCache.txt
 CMakeFiles/
 CMakeScripts/
 Testing/
