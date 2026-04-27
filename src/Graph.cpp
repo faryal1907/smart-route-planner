@@ -3,8 +3,8 @@
 #include <iomanip>
 #include <queue>
 #include <limits>
-#include <algorithm>   // for std::reverse
-#include <utility>     // for std::make_pair
+#include <algorithm>
+#include <utility>
 
 // ====================== Edge Cost Function ======================
 double Edge::getCost() const {
@@ -13,7 +13,7 @@ double Edge::getCost() const {
     // Traffic penalty
     double trafficPenalty = traffic * 0.8 * distance;
     
-    // Road type priority (lower cost = better road)
+    // Road type priority (lower cost = better)
     double roadFactor = 1.0;
     if (roadType == "highway") roadFactor = 0.6;
     else if (roadType == "main")   roadFactor = 0.85;
@@ -41,7 +41,7 @@ void Graph::addEdge(int from, int to, double distance, double traffic, const std
     }
     
     adjList[from].push_back({to, distance, traffic, roadType});
-    adjList[to].push_back({from, distance, traffic, roadType});   // bidirectional
+    adjList[to].push_back({from, distance, traffic, roadType});  // bidirectional
 }
 
 int Graph::findNodeIndex(const std::string& name) const {
@@ -134,4 +134,20 @@ std::string Graph::getPathAsString(const std::vector<int>& path) const {
         result += " -> " + nodes[path[i]].name;
     }
     return result;
+}
+
+// ====================== Phase 4 Functions ======================
+
+bool Graph::addNodeByName(const std::string& name, double x, double y) {
+    int id = static_cast<int>(nodes.size());
+    addNode(id, name, x, y);
+    return true;
+}
+
+int Graph::getNodeIdByName(const std::string& name) const {
+    return findNodeIndex(name);
+}
+
+void Graph::loadFromFile(const std::string& filename) {
+    std::cout << "[Info] File loading will be fully implemented in next phase.\n";
 }

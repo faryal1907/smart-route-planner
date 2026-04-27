@@ -42,6 +42,11 @@ public:
     // Dijkstra
     std::pair<std::vector<int>, double> dijkstra(int start, int end) const;
     std::string getPathAsString(const std::vector<int>& path) const;
+
+    // New functions for Phase 4
+    bool addNodeByName(const std::string& name, double x = 0, double y = 0);
+    int getNodeIdByName(const std::string& name) const;
+    void loadFromFile(const std::string& filename);
 };
 
 #endif 

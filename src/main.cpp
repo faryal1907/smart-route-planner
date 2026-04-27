@@ -4,19 +4,22 @@
 
 int main() {
     std::cout << "=====================================\n";
-    std::cout << "   Smart Route Planner - Phase 3     \n";
-    std::cout << "   Dijkstra Algorithm (GCC 6.3 compatible)\n";
+    std::cout << "   Smart Route Planner - Phase 4     \n";
+    std::cout << "   Larger Graph + Name Support       \n";
     std::cout << "=====================================\n\n";
 
     Graph g;
 
-    // Sample Karachi network
-    g.addNode(0, "Saddar");
-    g.addNode(1, "Clifton");
-    g.addNode(2, "Defence");
-    g.addNode(3, "Korangi");
-    g.addNode(4, "North Nazimabad");
+    // Create bigger Karachi road network using node names
+    g.addNodeByName("Saddar");
+    g.addNodeByName("Clifton");
+    g.addNodeByName("Defence");
+    g.addNodeByName("Korangi");
+    g.addNodeByName("North Nazimabad");
+    g.addNodeByName("Gulshan-e-Iqbal");
+    g.addNodeByName("Malir");
 
+    // Add roads
     g.addEdge(0, 1, 6.5, 0.3, "main");
     g.addEdge(0, 2, 9.0, 0.1, "highway");
     g.addEdge(1, 2, 4.0, 0.8, "local");
@@ -24,27 +27,45 @@ int main() {
     g.addEdge(2, 3, 7.0, 0.2, "highway");
     g.addEdge(0, 4, 5.0, 0.6, "main");
     g.addEdge(4, 3, 11.0, 0.5, "local");
+    g.addEdge(1, 5, 5.5, 0.2, "main");
+    g.addEdge(5, 3, 8.0, 0.3, "main");
+    g.addEdge(2, 6, 12.0, 0.4, "highway");
+    g.addEdge(6, 3, 9.5, 0.6, "main");
 
-    std::cout << "Sample Road Network Created Successfully!\n\n";
+    std::cout << "Large Karachi Road Network Created Successfully!\n\n";
     g.printGraph();
 
-    std::cout << "\n=== Finding Smart Optimal Route ===\n";
-    
-    std::pair<std::vector<int>, double> result = g.dijkstra(0, 3);  // Saddar to Korangi
-    std::vector<int> path = result.first;
-    double totalCost = result.second;
+    std::cout << "\n=== Smart Route Examples ===\n";
 
-    if (!path.empty() && totalCost >= 0) {
-        std::cout << "Optimal Path : " << g.getPathAsString(path) << "\n";
+    // Test 1: Saddar to Korangi
+    int start = g.getNodeIdByName("Saddar");
+    int end = g.getNodeIdByName("Korangi");
+    auto result = g.dijkstra(start, end);
+    std::vector<int> path = result.first;
+    double cost = result.second;
+
+    if (!path.empty() && cost >= 0) {
+        std::cout << "From Saddar to Korangi:\n";
+        std::cout << "   Path      : " << g.getPathAsString(path) << "\n";
         std::cout << std::fixed << std::setprecision(2);
-        std::cout << "Total Smart Cost : " << totalCost << "\n";
-        std::cout << " (considers distance + traffic + road priority)\n";
-    } else {
-        std::cout << "No path found from source to destination!\n";
+        std::cout << "   Smart Cost: " << cost << "\n\n";
     }
 
-    std::cout << "\nPhase 3 completed successfully!\n";
-    std::cout << "Dijkstra with custom weights is working.\n";
+    // Test 2: Clifton to Malir
+    start = g.getNodeIdByName("Clifton");
+    end = g.getNodeIdByName("Malir");
+    result = g.dijkstra(start, end);
+    path = result.first;
+    cost = result.second;
+
+    if (!path.empty() && cost >= 0) {
+        std::cout << "From Clifton to Malir:\n";
+        std::cout << "   Path      : " << g.getPathAsString(path) << "\n";
+        std::cout << "   Smart Cost: " << cost << "\n";
+    }
+
+    std::cout << "\nPhase 4 completed successfully!\n";
+    std::cout << "Ready for File Handling and GUI.\n";
 
     std::cout << "\nPress Enter to exit...";
     std::cin.get();
