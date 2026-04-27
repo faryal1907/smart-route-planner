@@ -1,0 +1,21 @@
+# Smart Route Planner - Karachi Road Network
+
+N 0 Saddar 0 0
+N 1 Clifton 6 3
+N 2 Defence 10 2
+N 3 Korangi 15 8
+N 4 North_Nazimabad 3 9
+N 5 Gulshan_e_Iqbal 8 6
+N 6 Malir 18 10
+
+E 0 1 6.5 0.3 main
+E 0 2 9.0 0.1 highway
+E 1 2 4.0 0.8 local
+E 1 3 10.5 0.4 main
+E 2 3 7.0 0.2 highway
+E 0 4 5.0 0.6 main
+E 4 3 11.0 0.5 local
+E 1 5 5.5 0.2 main
+E 5 3 8.0 0.3 main
+E 2 6 12.0 0.4 highway
+E 6 3 9.5 0.6 main

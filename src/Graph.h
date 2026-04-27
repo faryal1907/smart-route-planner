@@ -3,7 +3,7 @@
 
 #include <vector>
 #include <string>
-#include <utility>   // for std::pair
+#include <utility>
 
 struct Node {
     int id;
@@ -31,6 +31,7 @@ public:
     Graph();
     
     void addNode(int id, const std::string& name, double x = 0, double y = 0);
+    bool addNodeByName(const std::string& name, double x = 0, double y = 0);
     void addEdge(int from, int to, double distance, double traffic, const std::string& roadType);
     
     void printGraph() const;
@@ -43,10 +44,9 @@ public:
     std::pair<std::vector<int>, double> dijkstra(int start, int end) const;
     std::string getPathAsString(const std::vector<int>& path) const;
 
-    // New functions for Phase 4
-    bool addNodeByName(const std::string& name, double x = 0, double y = 0);
+    // Phase 5
     int getNodeIdByName(const std::string& name) const;
     void loadFromFile(const std::string& filename);
 };
 
-#endif 
+#endif
