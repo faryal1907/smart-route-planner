@@ -1,0 +1,58 @@
+# Build directories
+build/
+build-*/
+out/
+bin/
+obj/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+
+# Executables
+*.exe
+*.out
+*.app
+SmartRoutePlanner
+SmartRoutePlanner.exe
+
+# IDE and Editor files
+.vscode/
+.vs/
+.idea/
+*.swp
+*.swo
+*~
+
+# Windows specific
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Project specific
+data/*.bin
+*.json.bak
+*.csv.bak
+
+# SFML (when we add it later)
+/SFML/
+
+# Do not track large map data files (optional)
+*.osm
+*.shp
